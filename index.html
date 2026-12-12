@@ -90,6 +90,44 @@
     .pub.shade-left {
       background: linear-gradient(to left, transparent 0%, transparent 40%, var(--shade-light) 100%);
     }
+
+    /* Era divider */
+    ul.clean li.era-divider{
+      position:relative;
+      height:0;
+      margin:16px 0;
+      color:var(--muted);
+      font-size:.66rem;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      line-height:1;
+      white-space:nowrap;
+    }
+    .era-divider .era-hline{
+      position:absolute;
+      left:-24px; right:0; top:-1px;
+      height:2px;
+      background:currentColor;
+      opacity:.6;
+      border-radius:1px;
+    }
+    .era-divider .era-axis{
+      position:absolute;
+      left:-30px; top:-115px;
+      width:12px; height:230px;
+      opacity:.6;
+    }
+    .era-divider .era-label{
+      position:absolute;
+      left:-44px;
+      writing-mode:vertical-rl;
+    }
+    .era-divider .era-up{ bottom:8px; transform:rotate(180deg); }
+    .era-divider .era-down{ top:8px; transform:rotate(180deg); }
+    /* Not enough page margin for the axis: make room inside the list */
+    @media (max-width:1100px){
+      #publications ul.clean{ padding-left:48px; }
+    }
   </style>
 </head>
 
@@ -139,6 +177,14 @@
             <div class="meta">
               <a href="https://arxiv.org/abs/2609.38278">arXiv</a>
             </div>
+          </li>
+          <li class="era-divider">
+            <svg class="era-axis" viewBox="0 0 12 230" aria-hidden="true">
+              <path d="M6 2 V228 M1 9 L6 2 L11 9 M1 221 L6 228 L11 221" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="era-hline" aria-hidden="true"></span>
+            <span class="era-label era-up">post AI coding</span>
+            <span class="era-label era-down">pre AI coding</span>
           </li>
           <li class="pub shade-right">
             <div class="title">LookWhen? Fast Video Recognition by Learning When, Where, and What to Compute</div>
